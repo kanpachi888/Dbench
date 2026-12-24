@@ -1,0 +1,9 @@
+{
+  "operations": [
+    {
+      "name": "price",
+      "vars": { "id": { "min": 1, "max": 15 } },
+      "steps": [{ "query": "SELECT price FROM dbench_c_item WHERE i = {{id}}" }]
+    }
+  ]
+}

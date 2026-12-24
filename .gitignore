@@ -32,3 +32,8 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Dbench
+/bin/
+*.tbl
+.DS_Store

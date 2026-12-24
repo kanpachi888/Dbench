@@ -1,0 +1,20 @@
+# Run after preparing the order-processing sample (at least 15 items).
+operations:
+  - name: price
+    weight: 80
+    vars:
+      item: {min: 1, max: 15}
+    steps:
+      - query: SELECT price FROM dbench_c_item WHERE i = {{item}}
+  - name: restock
+    weight: 20
+    transaction: true
+    vars:
+      item: {min: 1, max: 15}
+    steps:
+      - exec: |
+          UPDATE dbench_c_stock SET qty = qty + 1
+          WHERE w = 1 AND i = {{item}}
+      - query: |
+          SELECT qty FROM dbench_c_stock
+          WHERE w = 1 AND i = {{item}}
